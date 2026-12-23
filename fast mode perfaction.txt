@@ -1,0 +1,6 @@
+CLAUDE: For creative/storytelling.
+CHATGPT: For system architecture/coding.
+GEMINI: For high-speed general reasoning.
+GROK: For unconventional insights.
+PERPLEXITY: For real-time cited research.
+DEEPSEEK: For advanced math/technical logic.

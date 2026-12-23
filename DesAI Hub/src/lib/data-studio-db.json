@@ -1,0 +1,84 @@
+{
+  "activeProject": "DesAI Hub",
+  "activeDatabase": "prod-db",
+  "projects": {
+    "DesAI Hub": {
+      "databases": {
+        "prod-db": {
+          "tables": {
+            "users": [
+              {
+                "id": "u-1",
+                "name": "Umang",
+                "email": "umang@desai.com",
+                "role": "User",
+                "credits": 500
+              },
+              {
+                "id": "u-2",
+                "name": "Riya",
+                "email": "riya@desai.com",
+                "role": "Editor",
+                "credits": 1200
+              },
+              {
+                "id": "u-3",
+                "name": "Deepak",
+                "email": "deepak@desai.com",
+                "role": "User",
+                "credits": 150
+              }
+            ],
+            "products": [
+              {
+                "id": "p-1",
+                "name": "Coconut Oil",
+                "price": 300,
+                "stock": 50,
+                "category": "Food"
+              },
+              {
+                "id": "p-2",
+                "name": "Almond Butter",
+                "price": 600,
+                "stock": 20,
+                "category": "Food"
+              },
+              {
+                "id": "p-3",
+                "name": "Organic Honey",
+                "price": 400,
+                "stock": 15,
+                "category": "Food"
+              }
+            ],
+            "orders": [
+              {
+                "id": "o-1",
+                "productName": "Almond Butter",
+                "amount": 2,
+                "credits": 1200,
+                "status": "pending"
+              },
+              {
+                "id": "o-2",
+                "productName": "Coconut Oil",
+                "amount": 1,
+                "credits": 300,
+                "status": "completed"
+              },
+              {
+                "id": "o-3",
+                "productName": "Organic Honey",
+                "amount": 3,
+                "credits": 1200,
+                "status": "pending"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "undoLog": []
+}

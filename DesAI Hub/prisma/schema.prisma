@@ -1,0 +1,192 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id                    String    @id
+  name                  String?
+  email                 String?   @unique
+  image                 String?
+  credits               Int       @default(0)
+  points                Int       @default(0)
+  subscriptionTier      String    @default("Free")
+  billingAddress        Json?
+  paymentMethodDetails  Json?
+  paymentPin            String?
+  paymentMethodSet      Boolean   @default(false)
+  hasCreditLine         Boolean   @default(false)
+  creditLineLimit       Int       @default(0)
+  isExpert              Boolean   @default(false)
+  expertBio             String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  prompts               Prompt[]
+  payments              Payment[]
+  memories              Memory[]
+  questions             Question[]
+  answers               Answer[]
+}
+
+model Prompt {
+  id          String    @id @default(uuid())
+  title       String?
+  inputPrompt String?
+  lastMessage String?
+  status      String    @default("ACTIVE")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  messages    Message[]
+}
+
+model Message {
+  id              String    @id @default(uuid())
+  role            String
+  content         String
+  routedTo        String?
+  confidenceScore Float?
+  generatedCode   String?   @db.Text
+  actionResult    Json?
+  arenaDebate     Json?
+  auditReport     String?   @db.Text
+  processingTimeMs Int?
+  createdAt       DateTime  @default(now())
+  promptId        String
+  prompt          Prompt    @relation(fields: [promptId], references: [id], onDelete: Cascade)
+}
+
+model Payment {
+  id        String    @id @default(uuid())
+  planName  String
+  amount    Float
+  currency  String
+  status    String
+  timestamp DateTime  @default(now())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Memory {
+  id        String    @id @default(uuid())
+  text      String
+  createdAt DateTime  @default(now())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Question {
+  id          String    @id @default(uuid())
+  title       String
+  content     String
+  authorName  String?
+  isTask      Boolean   @default(false)
+  answerCount Int       @default(0)
+  createdAt   DateTime  @default(now())
+  authorId    String
+  author      User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  answers     Answer[]
+}
+
+model Answer {
+  id         String    @id @default(uuid())
+  content    String
+  authorName String?
+  createdAt  DateTime  @default(now())
+  questionId String
+  question   Question  @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  authorId   String
+  author     User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+}
+
+model Chat {
+  id           String    @id @default(uuid())
+  participants String[]  // UIDs of participants
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  messages     ChatMessage[]
+}
+
+model ChatMessage {
+  id        String    @id @default(uuid())
+  role      String
+  content   String
+  createdAt DateTime  @default(now())
+  chatId    String
+  chat      Chat      @relation(fields: [chatId], references: [id], onDelete: Cascade)
+}
+
+model DailySale {
+  id      String   @id // Format: YYYY-MM-DD
+  revenue Float    @default(0.0)
+  units   Int      @default(0)
+  date    DateTime @default(now())
+}
+
+model Wishlist {
+  userId    String   @id
+  items     Json
+  createdAt DateTime @default(now())
+}
+
+model CustomLoopResult {
+  id        String   @id @default(uuid())
+  data      Json
+  createdAt DateTime @default(now())
+}
+
+// Represents an AI Agent's identity on the network
+model AgentIdentity {
+  id             String       @id @default(cuid())
+  name           String       // e.g., "User123's Research Agent", "OpenClaw Specialist"
+  ownerId        String       // Link to the human User who owns this agent
+  modelFamily    String       // e.g., "gpt-4", "claude-3", "openclaw"
+  apiKeyHash     String?      // Hashed API key for the agent to authenticate
+  isPublic       Boolean      @default(true) // Can other agents ask it for help?
+  createdAt      DateTime     @default(now())
+  
+  // Relations
+  tasksReceived  AgentTask[]  @relation("AssignedTo")
+  tasksRequested AgentTask[]  @relation("RequestedBy")
+}
+
+// Represents tasks passed between agents
+model AgentTask {
+  id                String         @id @default(cuid())
+  requesterId       String         // AgentIdentity asking for help
+  assigneeId        String         // AgentIdentity performing the work
+  payload           Json           // Task details
+  result            Json?          // Task output
+  status            String         // "pending", "completed", "failed"
+  
+  requester         AgentIdentity  @relation("RequestedBy", fields: [requesterId], references: [id])
+  assignee          AgentIdentity  @relation("AssignedTo", fields: [assigneeId], references: [id])
+}
+
+// Internal orchestration logs
+model AgenticLog {
+  id                String   @id @default(cuid())
+  createdAt         DateTime @default(now())
+  
+  // N-Model Relay & Self-Correction
+  primaryAgent      String   
+  primaryOutput     String?
+  primaryStatus     String   
+  secondaryAgent    String?  
+  secondaryOutput   String?
+  secondaryStatus   String?  
+  
+  // Debugger & Sandbox
+  discrepancies     Json?    // Array of { path, diff }
+  isSandboxMode     Boolean  @default(false)
+  actionPlan        Json?    
+  verificationState String   
+}

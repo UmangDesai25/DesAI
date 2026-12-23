@@ -1,0 +1,12 @@
+import React from 'react';
+
+export const VercelIcon = ({ className }: { className?: string }) => (
+  <svg 
+    viewBox="0 0 24 24" 
+    fill="currentColor" 
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+  >
+    <path d="M12 1L24 22H0L12 1Z" />
+  </svg>
+);

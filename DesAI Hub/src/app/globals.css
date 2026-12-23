@@ -1,0 +1,260 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 96.1%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 232 47% 48%; /* Deep Blue */
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 5% 33.9%;
+    --accent: 232 47% 94%; /* Soft Lavender */
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 232 47% 58%;
+    --radius: 0.5rem;
+  }
+ 
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 232 47% 48%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 232 47% 58%;
+  }
+
+  /* Neural Fast Mode Overrides */
+  .mode-fast {
+    --primary: 45 93% 47% !important; /* High-Visibility Yellow */
+    --primary-foreground: 0 0% 0% !important; /* Contrast Black */
+    --ring: 45 93% 47% !important;
+    --accent: 45 93% 94% !important;
+    --accent-foreground: 45 93% 10% !important;
+  }
+
+  /* Neural Trust (Multi-AI) Mode Overrides */
+  .mode-trust {
+    --primary: 271 91% 65% !important; /* Elegant Purple */
+    --primary-foreground: 0 0% 100% !important;
+    --ring: 271 91% 65% !important;
+    --accent: 271 91% 85% !important; /* Slightly more saturated for light mode */
+    --accent-foreground: 271 91% 10% !important;
+  }
+
+  /* Deep purple aesthetic forced ONLY in dark theme */
+  .dark.mode-trust,
+  .dark .mode-trust {
+    --background: 273 66% 4% !important;
+    --foreground: 0 0% 98% !important;
+    --card: 273 66% 6% !important;
+    --card-foreground: 0 0% 98% !important;
+    --popover: 273 66% 6% !important;
+    --popover-foreground: 0 0% 98% !important;
+    --muted: 273 66% 10% !important;
+    --muted-foreground: 271 20% 70% !important;
+    --border: 271 30% 20% !important;
+    --input: 271 30% 20% !important;
+    color-scheme: dark !important;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .auth-input:-webkit-autofill,
+  .auth-input:-webkit-autofill:hover, 
+  .auth-input:-webkit-autofill:focus, 
+  .auth-input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px hsl(var(--card)) inset !important;
+    -webkit-text-fill-color: hsl(var(--foreground)) !important;
+    caret-color: hsl(var(--foreground));
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  .google-button-hover-effect:hover {
+    box-shadow: 0 0 15px 5px #4285F440;
+    border-color: #4285F4;
+    transition: box-shadow 0.3s ease-in-out, border-color 0.3s ease-in-out;
+  }
+}
+
+@keyframes gradient-animation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.auth-input {
+  transition: all 0.3s ease-in-out;
+  border-width: 1px;
+  border-color: white;
+  background-color: hsl(var(--card));
+}
+
+.dark .auth-input {
+  border-color: hsl(var(--background));
+}
+
+.auth-input:focus {
+  border-color: hsl(var(--primary));
+  outline: none;
+  box-shadow: 0 0 0 2px hsl(var(--primary) / 0.2);
+}
+
+/* Floating Label Styles */
+.floating-label {
+  @apply absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground transition-all duration-300 ease-in-out pointer-events-none;
+  @apply peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-base;
+  @apply peer-focus:top-2.5 peer-focus:text-xs peer-focus:text-primary;
+  @apply peer-[:not(:placeholder-shown)]:top-2.5 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:text-foreground;
+  @apply bg-card px-1;
+}
+
+.floating-label-group .auth-input {
+  @apply h-12 pt-4;
+}
+
+/* Mobile Native Optimization */
+@layer base {
+  :root {
+    --safe-area-top: env(safe-area-inset-top);
+    --safe-area-bottom: env(safe-area-inset-bottom);
+    --safe-area-left: env(safe-area-inset-left);
+    --safe-area-right: env(safe-area-inset-right);
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    padding-top: var(--safe-area-top);
+    padding-bottom: var(--safe-area-bottom);
+    padding-left: var(--safe-area-left);
+    padding-right: var(--safe-area-right);
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    overscroll-behavior-y: none;
+  }
+}
+
+/* Native-like Slide Transitions */
+.page-transition-enter {
+  opacity: 0;
+  transform: translateX(20px);
+}
+.page-transition-enter-active {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 300ms, transform 300ms ease-out;
+}
+.page-transition-exit {
+  opacity: 1;
+  transform: translateX(0);
+}
+.page-transition-exit-active {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 300ms, transform 300ms ease-in;
+}
+
+/* Page transitions and custom animations */
+@keyframes neural-pulse {
+  0% { box-shadow: 0 0 0 0 hsla(var(--primary), 0.4); }
+  70% { box-shadow: 0 0 0 10px hsla(var(--primary), 0); }
+  100% { box-shadow: 0 0 0 0 hsla(var(--primary), 0); }
+}
+
+@keyframes ripple-effect {
+  0% { transform: scale(0); opacity: 0.5; }
+  100% { transform: scale(4); opacity: 0; }
+}
+
+.animate-neural-pulse {
+  animation: neural-pulse 2s infinite;
+}
+
+.ripple-overlay {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 100vmax;
+  height: 100vmax;
+  background: radial-gradient(circle, hsl(var(--primary)) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+}
+
+.ripple-active {
+  animation: ripple-effect 1s cubic-bezier(0, 0, 0.2, 1) forwards;
+}
+
+/* Neural Glow Animations */
+@keyframes neural-glow-expert {
+  0% { filter: drop-shadow(0 0 15px hsla(271, 91%, 65%, 0.1)); }
+  50% { filter: drop-shadow(0 0 40px hsla(271, 91%, 65%, 0.3)); }
+  100% { filter: drop-shadow(0 0 15px hsla(271, 91%, 65%, 0.1)); }
+}
+
+@keyframes neural-glow-fast {
+  0% { filter: drop-shadow(0 0 15px hsla(45, 93%, 47%, 0.1)); }
+  50% { filter: drop-shadow(0 0 40px hsla(45, 93%, 47%, 0.3)); }
+  100% { filter: drop-shadow(0 0 15px hsla(45, 93%, 47%, 0.1)); }
+}
+
+@keyframes neural-glow-trust {
+  0% { filter: drop-shadow(0 0 15px hsla(232, 47%, 48%, 0.1)); }
+  50% { filter: drop-shadow(0 0 40px hsla(232, 47%, 48%, 0.3)); }
+  100% { filter: drop-shadow(0 0 15px hsla(232, 47%, 48%, 0.1)); }
+}
+
+.animate-glow-expert { animation: neural-glow-expert 8s infinite ease-in-out; }
+.animate-glow-fast { animation: neural-glow-fast 8s infinite ease-in-out; }
+.animate-glow-trust { animation: neural-glow-trust 8s infinite ease-in-out; }
+
+/* Scrollbar Hide */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

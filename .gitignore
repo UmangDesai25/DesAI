@@ -1,0 +1,12 @@
+﻿node_modules/
+.env
+.env.local
+.next/
+dist/
+
+API.txt
+
+API.txt
+patent.txt
+new patent.txt
+video/

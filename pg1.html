@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Financial Command Center | Executive Board</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700;800&amp;family=JetBrains+Mono:wght@500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        .orb-glow {
+            box-shadow: 0 0 100px -10px rgba(29, 78, 216, 0.5);
+        }
+        .primary-glow {
+            filter: drop-shadow(0 0 8px rgba(29, 78, 216, 0.6));
+        }
+        .secondary-glow {
+            filter: drop-shadow(0 0 8px rgba(202, 138, 4, 0.6));
+        }
+        .tertiary-glow {
+            filter: drop-shadow(0 0 8px rgba(22, 163, 74, 0.6));
+        }
+        .error-glow {
+            filter: drop-shadow(0 0 8px rgba(220, 38, 38, 0.6));
+        }
+        .glass-panel {
+            background: #05070a;
+            border: 2px solid #1e293b;
+            transition: all 0.3s ease;
+        }
+        .glass-panel:hover {
+            border-color: #1d4ed8;
+            box-shadow: 0 0 20px -5px rgba(29, 78, 216, 0.3);
+        }
+        @keyframes rotate-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes pulse-subtle {
+            0%, 100% { opacity: 0.9; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.01); }
+        }
+        .animate-rotate { animation: rotate-slow 60s linear infinite; }
+        .animate-pulse-slow { animation: pulse-subtle 4s ease-in-out infinite; }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 16px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error": "#DC2626",
+                      "surface-container-lowest": "#000000",
+                      "outline": "#8c909f",
+                      "surface-container-low": "#0a0c12",
+                      "on-secondary-container": "#ffffff",
+                      "on-error": "#ffffff",
+                      "surface-tint": "#1D4ED8",
+                      "on-primary": "#ffffff",
+                      "surface-variant": "#1a1f2e",
+                      "primary-fixed-dim": "#1D4ED8",
+                      "inverse-surface": "#ffffff",
+                      "tertiary-fixed": "#16A34A",
+                      "secondary": "#CA8A04",
+                      "primary-fixed": "#1D4ED8",
+                      "on-primary-fixed": "#ffffff",
+                      "on-tertiary-container": "#ffffff",
+                      "surface-container-high": "#0f131d",
+                      "inverse-primary": "#1D4ED8",
+                      "inverse-on-surface": "#000000",
+                      "on-primary-container": "#ffffff",
+                      "tertiary": "#16A34A",
+                      "surface-container-highest": "#1c2436",
+                      "on-secondary": "#ffffff",
+                      "on-surface-variant": "#cbd5e1",
+                      "on-secondary-fixed-variant": "#CA8A04",
+                      "primary": "#1D4ED8",
+                      "on-tertiary-fixed": "#ffffff",
+                      "on-surface": "#ffffff",
+                      "tertiary-container": "#064e3b",
+                      "surface-dim": "#000000",
+                      "on-background": "#ffffff",
+                      "error-container": "#7f1d1d",
+                      "on-error-container": "#fecaca",
+                      "secondary-fixed-dim": "#CA8A04",
+                      "on-secondary-fixed": "#ffffff",
+                      "secondary-fixed": "#CA8A04",
+                      "on-tertiary-fixed-variant": "#16A34A",
+                      "surface-container": "#0f131d",
+                      "surface-bright": "#2d3748",
+                      "background": "#000000",
+                      "surface": "#000000",
+                      "on-primary-fixed-variant": "#1D4ED8",
+                      "secondary-container": "#713f12",
+                      "outline-variant": "#334155",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-fixed-dim": "#16A34A",
+                      "primary-container": "#1e3a8a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin": "24px",
+                      "base": "4px",
+                      "container-max": "1440px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "label-sm": ["JetBrains Mono"],
+                      "headline-lg": ["Hanken Grotesk"],
+                      "data-mono": ["JetBrains Mono"],
+                      "body-md": ["Inter"],
+                      "display-lg": ["Hanken Grotesk"]
+              },
+              "fontSize": {
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "data-mono": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="font-body-md text-on-surface bg-surface-container-lowest">
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky border-b-2 border-outline-variant bg-surface-container-lowest z-50">
+<div class="flex justify-between items-center px-margin h-16 w-full">
+<div class="flex items-center gap-8">
+<h1 class="font-headline-lg text-headline-lg font-extrabold tracking-tight text-primary primary-glow uppercase">FINANCIAL COMMAND</h1>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-primary font-bold border-b-4 border-primary pb-1 font-body-md text-body-md" href="#">Executive</a>
+<a class="text-on-surface-variant font-semibold pb-1 hover:text-primary transition-colors duration-200 font-body-md text-body-md" href="#">Revenue</a>
+<a class="text-on-surface-variant font-semibold pb-1 hover:text-primary transition-colors duration-200 font-body-md text-body-md" href="#">Supply</a>
+<a class="text-on-surface-variant font-semibold pb-1 hover:text-primary transition-colors duration-200 font-body-md text-body-md" href="#">Operations</a>
+<a class="text-on-surface-variant font-semibold pb-1 hover:text-primary transition-colors duration-200 font-body-md text-body-md" href="#">Capital</a>
+<a class="text-on-surface-variant font-semibold pb-1 hover:text-primary transition-colors duration-200 font-body-md text-body-md" href="#">Compliance</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant hover:text-primary transition-all active:scale-95">
+<span class="material-symbols-outlined font-bold">sync</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-all active:scale-95">
+<span class="material-symbols-outlined font-bold">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-all active:scale-95">
+<span class="material-symbols-outlined font-bold">settings</span>
+</button>
+</div>
+</div>
+</header>
+<div class="flex h-[calc(100vh-64px)] overflow-hidden">
+<!-- SideNavBar -->
+<aside class="h-full w-24 flex flex-col justify-between py-margin border-r-2 border-outline-variant bg-surface-container-low hidden md:flex">
+<div class="flex flex-col gap-4">
+<div class="flex flex-col items-center mb-8">
+<div class="w-12 h-12 rounded-lg overflow-hidden mb-2 border-2 border-outline-variant">
+<img alt="EXEC-01" class="w-full h-full object-cover grayscale brightness-110 hover:grayscale-0 transition-all duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHvn3fRr6SDaPZ4WS37JfrWrmhGmcat7LjAsBOE_zeFWBSAgZ3lQccNd5H1nyTo4-H_hyaqmBKfpC6Ip2BpBJRK4IkUXZHKsj64ZVJ6lFP3GVjEkbeIc_3db2LTGltDV3eqreXUAqhEfR_QX4peT_lDtVSN0JEem_ECxnH9-I3ZzYg6WE6j4mw7xBRwQickkJim3qOAalMGPhPSZJum5ysBBvBiOKIve0YrwUzchlnMWGPKbgUNmr7cRauuLt_4AJSNzMW3EiP66oF"/>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold">EXEC-01</span>
+</div>
+<nav class="flex flex-col gap-2">
+<button class="text-primary bg-primary/10 border-l-4 border-primary flex flex-col items-center py-5 transition-all font-bold text-label-sm">
+<span class="material-symbols-outlined mb-1">dashboard</span>
+                    Workspaces
+                </button>
+<button class="text-on-surface-variant flex flex-col items-center py-5 hover:bg-surface-variant/50 transition-all active:opacity-80 font-bold text-label-sm">
+<span class="material-symbols-outlined mb-1">account_circle</span>
+                    Profile
+                </button>
+<button class="text-on-surface-variant flex flex-col items-center py-5 hover:bg-surface-variant/50 transition-all active:opacity-80 font-bold text-label-sm">
+<span class="material-symbols-outlined mb-1">analytics</span>
+                    Status
+                </button>
+<button class="text-on-surface-variant flex flex-col items-center py-5 hover:bg-surface-variant/50 transition-all active:opacity-80 font-bold text-label-sm">
+<span class="material-symbols-outlined mb-1">settings_input_component</span>
+                    Systems
+                </button>
+<button class="text-on-surface-variant flex flex-col items-center py-5 hover:bg-surface-variant/50 transition-all active:opacity-80 font-bold text-label-sm">
+<span class="material-symbols-outlined mb-1">shield</span>
+                    Security
+                </button>
+</nav>
+</div>
+<button class="text-error flex flex-col items-center py-5 hover:bg-error/10 transition-all active:opacity-80 font-bold text-label-sm">
+<span class="material-symbols-outlined mb-1">logout</span>
+            Logout
+        </button>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto p-margin bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto space-y-8">
+<!-- Header Stats Section -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- KPI Card: Total Revenue -->
+<div class="glass-panel p-6 border-t-[5px] border-t-primary rounded-lg relative overflow-hidden group">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest font-bold">Total Revenue</p>
+<h3 class="font-display-lg text-display-lg text-primary primary-glow">$412.8M</h3>
+</div>
+<span class="material-symbols-outlined text-primary bg-primary/20 p-3 rounded-lg border border-primary/30 primary-glow">trending_up</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-tertiary font-extrabold font-data-mono text-data-mono tertiary-glow">+12.4%</span>
+<span class="text-on-surface-variant font-bold text-label-sm">vs last quarter</span>
+</div>
+</div>
+<!-- KPI Card: Gross Profit -->
+<div class="glass-panel p-6 border-t-[5px] border-t-secondary rounded-lg relative overflow-hidden group">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest font-bold">Gross Profit</p>
+<h3 class="font-display-lg text-display-lg text-secondary secondary-glow">$184.2M</h3>
+</div>
+<span class="material-symbols-outlined text-secondary bg-secondary/20 p-3 rounded-lg border border-secondary/30 secondary-glow">payments</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-tertiary font-extrabold font-data-mono text-data-mono tertiary-glow">+4.1%</span>
+<span class="text-on-surface-variant font-bold text-label-sm">efficiency index</span>
+</div>
+</div>
+<!-- KPI Card: Net Margin -->
+<div class="glass-panel p-6 border-t-[5px] border-t-tertiary rounded-lg relative overflow-hidden group">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest font-bold">Net Margin</p>
+<h3 class="font-display-lg text-display-lg text-tertiary tertiary-glow">22.8%</h3>
+</div>
+<span class="material-symbols-outlined text-tertiary bg-tertiary/20 p-3 rounded-lg border border-tertiary/30 tertiary-glow">pie_chart</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-tertiary font-extrabold font-data-mono text-data-mono tertiary-glow">+0.8pts</span>
+<span class="text-on-surface-variant font-bold text-label-sm">optimized variance</span>
+</div>
+</div>
+</div>
+<!-- Orbital Command Center -->
+<div class="flex flex-col lg:flex-row gap-8 items-center justify-center py-12 relative min-h-[600px] glass-panel rounded-xl overflow-hidden border-2 border-outline-variant">
+<!-- The Orbital Rings -->
+<div class="absolute w-[500px] h-[500px] border-[5px] border-outline/10 rounded-full animate-rotate pointer-events-none">
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-6 h-6 bg-primary rounded-full primary-glow"></div>
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-6 h-6 bg-secondary rounded-full secondary-glow"></div>
+</div>
+<div class="absolute w-[380px] h-[380px] border-[5px] border-outline/20 rounded-full animate-rotate pointer-events-none" style="animation-direction: reverse; animation-duration: 45s;">
+<div class="absolute top-1/2 left-0 -translate-y-1/2 w-4 h-4 bg-tertiary rounded-full tertiary-glow"></div>
+</div>
+<!-- Left: Metrics Breakdown -->
+<div class="z-10 w-full lg:w-1/4 px-margin space-y-12 order-2 lg:order-1">
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<p class="font-bold text-label-sm text-on-surface-variant uppercase tracking-widest">Operational Liabilities</p>
+</div>
+<h4 class="font-display-lg text-headline-lg text-error error-glow">$14.2M</h4>
+<div class="w-full bg-surface-variant h-3 rounded-full overflow-hidden border border-outline/20">
+<div class="bg-error h-full w-2/3 error-glow shadow-[0_0_10px_rgba(220,38,38,0.5)]"></div>
+</div>
+<p class="text-[12px] text-white font-data-mono font-bold">CURRENT LIQUIDITY: 1.4x</p>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<p class="font-bold text-label-sm text-on-surface-variant uppercase tracking-widest">Capital Reserves</p>
+</div>
+<h4 class="font-display-lg text-headline-lg text-tertiary tertiary-glow">$98.5M</h4>
+<div class="w-full bg-surface-variant h-3 rounded-full overflow-hidden border border-outline/20">
+<div class="bg-tertiary h-full w-4/5 tertiary-glow shadow-[0_0_10px_rgba(22,163,74,0.5)]"></div>
+</div>
+<p class="text-[12px] text-white font-data-mono font-bold">TIER 1 CAPITAL: 12.5%</p>
+</div>
+</div>
+<!-- Center: Data Orb -->
+<div class="z-10 relative flex flex-col items-center justify-center order-1 lg:order-2">
+<div class="w-72 h-72 md:w-96 md:h-96 rounded-full bg-black border-[6px] border-primary flex flex-col items-center justify-center orb-glow animate-pulse-slow relative">
+<p class="font-label-sm text-label-sm text-on-surface-variant font-extrabold tracking-widest mb-2">TOTAL FLOW</p>
+<h2 class="font-display-lg text-5xl md:text-6xl text-white primary-glow font-extrabold">$1.24B</h2>
+<p class="font-data-mono text-sm text-primary mt-4 font-extrabold uppercase tracking-[0.3em]">Quantum Execution</p>
+<!-- Animated Inner Element -->
+<div class="absolute inset-4 rounded-full border-[3px] border-primary/20 border-dashed animate-rotate"></div>
+</div>
+<div class="mt-12 flex gap-8">
+<div class="flex items-center gap-3">
+<span class="w-4 h-4 rounded-full bg-primary primary-glow"></span>
+<span class="font-bold text-label-sm text-white">Sales</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="w-4 h-4 rounded-full bg-secondary secondary-glow"></span>
+<span class="font-bold text-label-sm text-white">Margins</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="w-4 h-4 rounded-full bg-error error-glow"></span>
+<span class="font-bold text-label-sm text-white">Liabilities</span>
+</div>
+</div>
+</div>
+<!-- Right: Performance Logs -->
+<div class="z-10 w-full lg:w-1/4 px-margin order-3">
+<div class="glass-panel p-6 rounded-lg bg-black/60 border-2 border-primary/30">
+<h5 class="font-bold text-label-sm mb-6 border-b-2 border-outline-variant pb-3 text-white tracking-widest uppercase">Command Logs</h5>
+<div class="space-y-4">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-tertiary font-bold tertiary-glow">check_circle</span>
+<div>
+<p class="text-[12px] font-extrabold font-data-mono text-white">REVENUE SYNC COMPLETE</p>
+<p class="text-[11px] text-on-surface-variant font-bold">09:42:15 UTC</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary font-bold secondary-glow">update</span>
+<div>
+<p class="text-[12px] font-extrabold font-data-mono text-white">MARGIN CALCULATION PENDING</p>
+<p class="text-[11px] text-on-surface-variant font-bold">09:41:02 UTC</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary font-bold primary-glow">bolt</span>
+<div>
+<p class="text-[12px] font-extrabold font-data-mono text-white">CAPITAL REBALANCING</p>
+<p class="text-[11px] text-on-surface-variant font-bold">09:38:44 UTC</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-8 py-3 border-2 border-primary text-primary font-bold text-label-sm hover:bg-primary hover:text-white transition-all uppercase tracking-widest primary-glow">
+                            View All Protocols
+                        </button>
+</div>
+</div>
+</div>
+<!-- Secondary Intelligence Grid -->
+<div class="bento-grid">
+<!-- Market Sector Analysis -->
+<div class="col-span-12 md:col-span-8 glass-panel p-6 rounded-lg border-2 border-outline-variant">
+<div class="flex justify-between items-center mb-8">
+<h4 class="font-display-lg text-3xl font-extrabold text-white">Sector Allocation</h4>
+<div class="flex gap-3">
+<button class="px-5 py-2 bg-primary text-white text-xs font-black rounded border-2 border-primary primary-glow">1D</button>
+<button class="px-5 py-2 border-2 border-outline-variant text-xs font-black rounded hover:bg-white/5 transition-colors">1W</button>
+<button class="px-5 py-2 border-2 border-outline-variant text-xs font-black rounded hover:bg-white/5 transition-colors">1M</button>
+</div>
+</div>
+<div class="space-y-4">
+<!-- Sector Rows -->
+<div class="flex items-center justify-between group cursor-pointer hover:bg-primary/5 p-4 rounded-lg transition-colors border-2 border-transparent hover:border-primary/20">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high border-2 border-primary flex items-center justify-center primary-glow">
+<span class="material-symbols-outlined text-primary font-bold">precision_manufacturing</span>
+</div>
+<div>
+<p class="font-bold text-lg text-white">Industrial Production</p>
+<p class="text-xs text-on-surface-variant font-bold uppercase tracking-wider">Asset Class: Core</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-data-mono text-xl font-black text-white">$24.8M</p>
+<p class="text-sm text-tertiary font-black tertiary-glow">+2.4%</p>
+</div>
+</div>
+<div class="h-0.5 bg-outline-variant/40"></div>
+<div class="flex items-center justify-between group cursor-pointer hover:bg-secondary/5 p-4 rounded-lg transition-colors border-2 border-transparent hover:border-secondary/20">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high border-2 border-secondary flex items-center justify-center secondary-glow">
+<span class="material-symbols-outlined text-secondary font-bold">database</span>
+</div>
+<div>
+<p class="font-bold text-lg text-white">Technology Services</p>
+<p class="text-xs text-on-surface-variant font-bold uppercase tracking-wider">Asset Class: Growth</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-data-mono text-xl font-black text-white">$122.1M</p>
+<p class="text-sm text-tertiary font-black tertiary-glow">+8.1%</p>
+</div>
+</div>
+<div class="h-0.5 bg-outline-variant/40"></div>
+<div class="flex items-center justify-between group cursor-pointer hover:bg-error/5 p-4 rounded-lg transition-colors border-2 border-transparent hover:border-error/20">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high border-2 border-error flex items-center justify-center error-glow">
+<span class="material-symbols-outlined text-error font-bold">shopping_cart</span>
+</div>
+<div>
+<p class="font-bold text-lg text-white">Consumer Goods</p>
+<p class="text-xs text-on-surface-variant font-bold uppercase tracking-wider">Asset Class: Retail</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-data-mono text-xl font-black text-white">$56.4M</p>
+<p class="text-sm text-error font-black error-glow">-1.2%</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Compliance & Risk Status -->
+<div class="col-span-12 md:col-span-4">
+<div class="glass-panel p-6 rounded-lg h-full border-2 border-outline-variant">
+<h4 class="font-display-lg text-3xl font-extrabold text-white mb-8">Risk Profile</h4>
+<div class="relative w-full aspect-square flex items-center justify-center mb-8">
+<!-- Minimalistic Radar Chart Concept -->
+<div class="absolute inset-0 border-[5px] border-outline-variant/30 rounded-full"></div>
+<div class="absolute inset-10 border-[3px] border-outline-variant/20 rounded-full"></div>
+<div class="absolute inset-20 border-[3px] border-outline-variant/10 rounded-full"></div>
+<div class="w-2/3 h-2/3 bg-primary/30 backdrop-blur-md border-[5px] border-primary rotate-45 flex items-center justify-center primary-glow" style="clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);">
+<span class="font-data-mono text-white text-4xl font-black drop-shadow-md">8.2</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 bg-surface-container-high rounded-lg border-2 border-outline-variant">
+<p class="text-xs text-on-surface-variant font-black uppercase tracking-widest mb-1">VOLATILITY</p>
+<p class="font-data-mono text-lg font-black text-white">LOW</p>
+</div>
+<div class="p-4 bg-surface-container-high rounded-lg border-2 border-outline-variant">
+<p class="text-xs text-on-surface-variant font-black uppercase tracking-widest mb-1">EXPOSURE</p>
+<p class="font-data-mono text-lg font-black text-secondary">MEDIUM</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Micro-interaction Scripts -->
+<script>
+    document.querySelectorAll('.glass-panel').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+        });
+    });
+
+    // Simulating live data updates
+    setInterval(() => {
+        const marginElement = document.querySelector('.text-display-lg.text-tertiary');
+        if (marginElement) {
+            const currentVal = parseFloat(marginElement.innerText);
+            const variation = (Math.random() - 0.5) * 0.1;
+            marginElement.innerText = (currentVal + variation).toFixed(1) + '%';
+        }
+    }, 3000);
+</script>
+</body></html>
